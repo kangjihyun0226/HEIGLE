@@ -1,0 +1,308 @@
+/* =========================================================
+   HEIGLE — responsive.css
+   태블릿 ≤ 1024px / 모바일 ≤ 720px
+   ========================================================= */
+
+/* ---------- 태블릿 ---------- */
+@media (max-width: 1024px) {
+  :root {
+    --nav-h: 68px;
+  }
+
+  .nav__ig {
+    display: none;
+  }
+  .nav__inner {
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 24px;
+    padding-top: calc(var(--nav-h) + 40px);
+  }
+  .hero {
+    padding-bottom: 0;
+  }
+  .hero__shape {
+    display: none;
+  }
+  .hero__text {
+    max-width: 640px;
+  }
+  .hero__visual {
+    margin: 8px calc(var(--gutter) * -1) 0;
+    padding: clamp(48px, 9vw, 88px) var(--gutter) 40px;
+    background: var(--color-dark);
+    border-radius: 56% 44% 0 0 / 26% 20% 0 0;
+  }
+  .hero__bagel {
+    width: min(100%, 640px);
+  }
+
+  .about__inner {
+    grid-template-columns: 1fr;
+    padding-right: var(--gutter);
+  }
+  .about__photo {
+    border-radius: 36px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .bagel__head,
+  .colors__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .bagel__head p {
+    text-align: left;
+  }
+
+  .products {
+    gap: 14px;
+  }
+  .product__desc {
+    font-size: var(--fs-caption);
+  }
+
+  .panel {
+    grid-template-columns: 1fr;
+    align-content: center;
+    text-align: left;
+  }
+  .panel__result img {
+    width: min(100%, 520px);
+  }
+
+  .story__grid {
+    grid-template-columns: 1fr;
+  }
+  .story__logo {
+    max-width: 520px;
+  }
+
+  .swatches {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .swatch {
+    min-height: 320px !important;
+  }
+}
+
+/* ---------- 모바일 ---------- */
+@media (max-width: 720px) {
+  :root {
+    --nav-h: 60px;
+    --radius: 22px;
+  }
+
+  /* 네비게이션: 햄버거 + 전체 화면 메뉴 */
+  .nav__inner {
+    grid-template-columns: auto 1fr;
+  }
+  .nav__logo {
+    order: 1;
+  }
+  .nav__logo img {
+    width: 78px;
+  }
+  .nav__toggle {
+    display: block;
+    order: 3;
+    justify-self: end;
+    position: relative;
+    width: 44px;
+    height: 44px;
+    z-index: 60;
+  }
+  .nav__toggle span {
+    position: absolute;
+    left: 11px;
+    right: 11px;
+    height: 2px;
+    background: currentColor;
+    transition:
+      transform 0.35s var(--ease),
+      top 0.35s var(--ease);
+  }
+  .nav__toggle span:first-child {
+    top: 18px;
+  }
+  .nav__toggle span:last-child {
+    top: 25px;
+  }
+  .nav__toggle[aria-expanded="true"] span:first-child {
+    top: 21px;
+    transform: rotate(45deg);
+  }
+  .nav__toggle[aria-expanded="true"] span:last-child {
+    top: 21px;
+    transform: rotate(-45deg);
+  }
+  .nav__menu {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: var(--color-cream);
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 0 var(--gutter);
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.35s ease,
+      visibility 0.35s;
+  }
+  .nav__menu.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+  .nav__menu a {
+    font-family: var(--font-display);
+    font-size: 2.6rem;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    display: block;
+    padding: 8px 0;
+    min-height: 48px;
+  }
+  .nav__menu a::after {
+    display: none;
+  }
+  .nav__menu a.is-active {
+    color: var(--color-berry);
+  }
+  .nav__logo {
+    position: relative;
+    z-index: 60;
+  }
+
+  /* 히어로 */
+  .hero {
+    padding-bottom: 0;
+    gap: 16px;
+  }
+  .hero__title {
+    font-size: clamp(2.1rem, 10.6vw, 4.8rem);
+  }
+  .hero__visual {
+    padding-top: 56px;
+    padding-bottom: 28px;
+    border-radius: 60% 40% 0 0 / 18% 12% 0 0;
+  }
+  .btn {
+    padding: 15px 24px;
+    min-height: 48px;
+  }
+
+  /* 키워드: 세로로 쌓기 */
+  .keywords__list {
+    grid-template-columns: 1fr;
+  }
+  .kw {
+    justify-content: flex-start;
+    padding: 18px 4px;
+  }
+  .kw + .kw {
+    border-left: 0;
+    border-top: 1.5px solid rgba(57, 28, 21, 0.85);
+  }
+
+  .about__inner {
+    padding-left: var(--gutter);
+  }
+
+  /* 제품: 한 줄씩 */
+  .products {
+    grid-template-columns: 1fr;
+    gap: 72px;
+  }
+  .product--protein,
+  .product--berry {
+    margin-top: 0;
+  }
+  .product {
+    padding-top: 0;
+  }
+  .product__img {
+    width: 70%;
+    margin-top: -16%;
+  }
+  .product__desc {
+    font-size: var(--fs-small);
+    max-width: none;
+  }
+  .bagel__head {
+    margin-bottom: 80px;
+  }
+
+  /* 맛 조합: 스와이프 */
+  .combo__bar {
+    padding: 16px var(--gutter);
+  }
+  .combo__btn {
+    width: 44px;
+    height: 44px;
+  }
+  .panel {
+    min-height: 0;
+    padding-top: 28px;
+    padding-bottom: 72px;
+    gap: 20px;
+  }
+  .panel__title {
+    font-size: clamp(1.9rem, 8.4vw, 2.6rem);
+    margin-bottom: 28px;
+  }
+  .formula figure {
+    width: clamp(84px, 26vw, 120px);
+  }
+  .formula figcaption {
+    font-size: var(--fs-caption);
+  }
+  .panel__result img {
+    width: 100%;
+  }
+  .panel::before {
+    display: none;
+  }
+
+  .story__logo img {
+    width: 70%;
+  }
+  .story__slogan {
+    font-size: 1.35rem !important;
+  }
+
+  .swatches {
+    grid-template-columns: 1fr;
+  }
+  .swatch {
+    min-height: 240px !important;
+  }
+  .swatch img {
+    width: 42%;
+    right: -4%;
+    top: -4%;
+  }
+
+  .footer__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* 터치 기기: 커서·호버 장식 끄기 */
+@media (hover: none) {
+  .cursor {
+    display: none !important;
+  }
+  .product:hover .product__img,
+  .swatch:hover img,
+  .kw:hover .kw__icon {
+    transform: none;
+  }
+}
