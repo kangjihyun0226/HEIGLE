@@ -855,9 +855,9 @@ button {
 }
 .colors__head {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 40px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px; /* 제목과 설명글 사이 간격 */
   margin-bottom: clamp(48px, 7vw, 96px);
 }
 .colors__head h2 {
@@ -869,7 +869,7 @@ button {
 }
 .swatches {
   display: grid;
-  grid-template-columns: 1.2fr 1fr 0.85fr;
+  grid-template-columns: 1fr 1fr 1fr;
   gap: clamp(14px, 2vw, 28px);
   align-items: end;
 }
@@ -878,7 +878,7 @@ button {
   color: var(--color-cream);
   border-radius: var(--radius);
   padding: clamp(24px, 3vw, 40px);
-  min-height: clamp(360px, 40vw, 520px);
+  min-height: clamp(100px, 40vw, 200px);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -889,23 +889,23 @@ button {
 }
 .swatch--berry {
   background: var(--color-berry);
-  min-height: clamp(320px, 34vw, 440px);
+  /* min-height: clamp(320px, 34vw, 440px); */
 }
 .swatch--grain {
   background: var(--color-grain);
-  min-height: clamp(280px, 28vw, 370px);
+  /* min-height: clamp(280px, 28vw, 370px); */
 }
-.swatch img {
+/* .swatch img {
   position: absolute;
   width: 62%;
   right: -10%;
   top: -6%;
   filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.3));
   transition: transform 1s var(--ease);
-}
-.swatch:hover img {
+} */
+/* .swatch:hover img {
   transform: rotate(-18deg) scale(1.05);
-}
+} */
 .swatch h3 {
   font-family: var(--font-display);
   font-weight: 800;
