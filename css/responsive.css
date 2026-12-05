@@ -35,7 +35,7 @@
     margin: 8px calc(var(--gutter) * -1) 0;
     padding: clamp(48px, 9vw, 88px) var(--gutter) 40px;
     background: var(--color-dark);
-    border-radius: 56% 44% 0 0 / 26% 20% 0 0;
+    border-radius: 50% 50% 0 0;
   }
   .hero__bagel {
     width: min(100%, 640px);
@@ -191,7 +191,7 @@
   .hero__visual {
     padding-top: 56px;
     padding-bottom: 28px;
-    border-radius: 60% 40% 0 0 / 18% 12% 0 0;
+    border-radius: 50% 50% 0 0;
   }
   .btn {
     padding: 15px 24px;

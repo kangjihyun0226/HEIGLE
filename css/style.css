@@ -3,12 +3,12 @@
    색상·폰트·간격은 아래 :root 변수만 바꾸면 전체에 반영됩니다.
    ========================================================= */
 
-/* 케리스 케듀체 B */
+/* Cafe24 써라운드 */
 @font-face {
-  font-family: "KerisKedyuche";
-  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/2601-3@1.0/KERISKEDU_B.woff2")
-    format("woff2");
-  font-weight: 700;
+  font-family: "Cafe24Surround";
+  src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/Cafe24Ssurround.woff")
+    format("woff");
+  font-weight: normal;
   font-display: swap;
 }
 
@@ -26,7 +26,7 @@
 
   /* ---- 타이포그래피 ---- */
   --font-display:
-    "KerisKedyuche", "Baloo 2", "Jua", "Pretendard Variable", sans-serif;
+    "Cafe24Surround", "Baloo 2", "Jua", "Pretendard Variable", sans-serif;
   --font-body:
     "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
     "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
@@ -255,6 +255,9 @@ button {
   opacity: 1;
   transform: none;
   clip-path: inset(-10% -5% -10% -5%);
+}
+.js .product[data-reveal].is-in {
+  clip-path: none;
 }
 
 /* ---------- 01 HERO ---------- */
@@ -567,6 +570,7 @@ button {
   margin: -14% auto 6%;
   filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.28));
   transition: transform 0.8s var(--ease);
+  overflow: visible;
 }
 .product:hover .product__img {
   transform: rotate(14deg) scale(1.04);
